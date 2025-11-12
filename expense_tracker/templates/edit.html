@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Expense</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/flatly/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h2 class="mb-4 text-center text-info">✏️ Edit Expense</h2>
+        <form method="POST" action="/edit/{{ expense[0] }}">
+            <div class="card border-primary shadow">
+                <div class="card-body row g-3">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" name="category" value="{{ expense[1] }}" required>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control" name="amount" value="{{ expense[2] }}" required>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" name="description" value="{{ expense[3] }}">
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" name="date" value="{{ expense[4] }}" required>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-success">✅ Update</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="text-center mt-3">
+            <a href="/" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
